@@ -1,5 +1,5 @@
 Data and pyhton scripts for the paper: "Toward Trustable Enhancement of Event-Related Potentials in Multi-Channel EEG Recordings by Means of Epoch Selection"
-Test branch
+
 (information about Dataset can be found on .....)
 
 In readme file we explain the code only
