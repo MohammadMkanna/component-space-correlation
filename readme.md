@@ -14,13 +14,13 @@ This repository serves two primary purposes:
 
 ## Data Availability
 To replicate the results of the study, you will need the original dataset.  
-The dataset can be found here: `[Insert Link to Dataset Here]`
+The dataset can be found here: `...`
 
-*Note: Please download the dataset and place it in the appropriate directory (e.g., `./Recorded EEG data/`) before running the replication scripts.*
+*Note: Please download the dataset and place it in the appropriate directory (e.g., `./Recorded EEG data and Processed Data/`) before running the replication scripts.*
 
 ---
 
-## 🚀 Quick Start: Using CSC on Your Own Data
+## Quick Start: Using CSC on Your Own Data
 If you want to apply the CSC method to your own recorded EEG epochs, you only need the `CSC.py` script.
 
 The method is implemented as a Python class that natively accepts epochs loaded via `mne-python` (saved in `.fif` format).
@@ -49,13 +49,10 @@ The scripts currently reference absolute file paths on the original development 
 Please check and update the path variables in the following files:
 
 1. **`first_3_exp_Processing.py`** & **`exps_processing.py`**  
-   * Update `SAVING_DIR` to the folder where your raw EEG data is stored and where processed epoch objects should be saved.
 2. **`Process_all_Epochs.py`**  
-   * Update the input directory to point to your processed epoch objects, and the output directory for saving `Processed_results.pkl`.
 3. **`Data_Analysis_on_all_Participants.ipynb`**  
-   * Update the path in the initial loading cells to point to where `Processed_results.pkl` is located on your machine.
 
-> **Example Change:**  
+> **Change:**  
 > Change:  
 > `SAVING_DIR = r"C:\Users\mkanna02\Documents\Component Space Correlation\..."`  
 > To:  
@@ -102,8 +99,8 @@ To save time and computational resources, the final analysis is conducted on the
 ## Citation
 If you use this code or method in your research, please cite our paper:
 ```bibtex
-[Insert BibTeX Citation Here]
+...
 ```
 
 ## License
-`[Insert License Here - e.g., MIT License]`
+`...`
