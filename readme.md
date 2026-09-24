@@ -60,7 +60,7 @@ Please check and update the path variables in the following files:
 
 ---
 
-## 📊 Replicating the Paper Results
+## Replicating the Paper Results
 
 To directly reproduce the analysis and figures from the paper, you can skip straight to **Step 3** using the pre-computed `Processed_results.pkl` file. Steps 1 and 2 outline the complete preprocessing pipeline used to generate this `.pkl` file from raw data.
 
