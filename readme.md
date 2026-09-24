@@ -55,9 +55,9 @@ Please check and update the path variables in the following files:
 
 > **Change:**  
 > Change:  
-> `SAVING_DIR = r"C:\Users\mkanna02\Documents\Component Space Correlation\..."`  
+> `"C:\Users\mkanna02\Documents\Component Space Correlation\..."`  
 > To:  
-> `SAVING_DIR = r"C:\path\to\your\local\dataset\directory"`
+> `"C:\path\to\your\local\dataset\directory"`
 
 ---
 
