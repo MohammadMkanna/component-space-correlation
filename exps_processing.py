@@ -416,7 +416,6 @@ def build_config(stimuli_500Hz_dBV_dict, stimuli_125Hz_dBV_dict):
     }
 
 def process_function(tp, save_dir=None):
-    # Dummy processing function (replace with yours)
     print(f"Processing {tp}...")
     stimuli_500Hz_dBV_dict = TP_Info_Table[tp]["stimuli_500Hz_dBV"]
     stimuli_125Hz_dBV_dict = TP_Info_Table[tp]["stimuli_125Hz_dBV"]
