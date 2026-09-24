@@ -168,8 +168,8 @@ class Process_Epochs():
         -------
         dict with keys:
             - max_lag_index_NCC           : int — max lag in samples
-            - NCC_Matrix                  : ndarray (epochs × ICs) — peak NCC per epoch/IC
-            - NCC_lag_Matrix              : ndarray (epochs × ICs) — lag at peak NCC
+            - NCC_Matrix                  : ndarray (epochs x ICs) — peak NCC per epoch/IC
+            - NCC_lag_Matrix              : ndarray (epochs x ICs) — lag at peak NCC
             - ITC info                    : dict or None — ITPC results (None if manual)
             - selected comp correlation values: ndarray (epochs,) — NCC scores for chosen IC
             - selected epochs indices     : bool ndarray (epochs,) — mask for NCC ≥ 0
@@ -187,7 +187,7 @@ class Process_Epochs():
         NCC_Matrix     = np.zeros((self.num_epochs, self.num_of_sources))  # peak NCC values
         NCC_lag_Matrix = np.zeros((self.num_epochs, self.num_of_sources))  # lag at peak NCC
 
-        # Compute NCC for every IC × epoch pair
+        # Compute NCC for every IC x epoch pair
         for source_i in range(self.num_of_sources):
             # Extract this IC's waveform for all epochs in the ROI
             source_epochs_roi = sources_data_roi[:, source_i, :]           # (epochs, roi_samples)
@@ -231,8 +231,8 @@ class Process_Epochs():
 
         return {
             "max_lag_index_NCC"              : max_lag_index_NCC,
-            "NCC_Matrix"                     : NCC_Matrix,          # (epochs × ICs) peak NCC
-            "NCC_lag_Matrix"                 : NCC_lag_Matrix,       # (epochs × ICs) lag at peak
+            "NCC_Matrix"                     : NCC_Matrix,          # (epochs x ICs) peak NCC
+            "NCC_lag_Matrix"                 : NCC_lag_Matrix,       # (epochs x ICs) lag at peak
             "ITC info"                       : itc_dict,
             "selected comp correlation values": selected_comp_correlation_values,
             "selected epochs indices"        : mask,
@@ -321,7 +321,7 @@ class Process_Epochs():
 
             # Numerator: covariance sum over the overlapping window
             numerator   = np.sum((x_segment - x_mean) * (y_segment - y_mean))
-            # Denominator: product of stds × number of overlapping samples
+            # Denominator: product of stds x number of overlapping samples
             denominator = x_std * y_std * len(x_segment)
 
             if denominator == 0:
@@ -342,7 +342,7 @@ class Process_Epochs():
         using a Morlet wavelet TFR, then return the mean ITPC within the ROI.
 
         The frequency range 2–20 Hz is sampled at 8 logarithmically-spaced
-        points. Cycle count scales with frequency (freqs × 0.2).
+        points. Cycle count scales with frequency (freqs x 0.2).
 
         Parameters
         ----------

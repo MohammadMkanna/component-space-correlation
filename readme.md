@@ -2,7 +2,8 @@
 
 This repository contains the official Python implementation for the paper:  
 **"Toward Trustable Enhancement of Event-Related Potentials in Multi-Channel EEG Recordings by Means of Epoch Selection"**
-
+** DOI **
+ 
 ## Overview
 The aim of this repository is to provide an organized, easy-to-use codebase for the **Component Space Correlation (CSC)** method. CSC is an epoch selection technique designed to enhance the averaging and estimation of Event-Related Potentials (ERPs) in multi-channel EEG processing. 
 
