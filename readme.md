@@ -24,7 +24,7 @@ The dataset can be found here: `...`
 ## Quick Start: Using CSC on Your Own Data
 If you want to apply the CSC method to your own recorded EEG epochs, you only need the `CSC.py` script.
 
-The method is implemented as a Python class that natively accepts epochs loaded via `mne-python` (saved in `.fif` format).
+The method is implemented as a Python class that accepts epochs loaded via `mne-python` (saved in `.fif` format).
 
 ```python
 import mne
