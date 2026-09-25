@@ -5,11 +5,11 @@ This repository contains the official Python implementation for the paper:
 ** DOI **
  
 ## Overview
-The aim of this repository is to provide an organized, easy-to-use codebase for the **Component Space Correlation (CSC)** method. CSC is an epoch selection technique designed to enhance the averaging and estimation of Event-Related Potentials (ERPs) in multi-channel EEG processing. 
+The aim of this repository is to provide an organized, easy to use codebase for the **Component Space Correlation (CSC)** method. CSC is an epoch selection technique designed to enhance the averaging and estimation of Event-Related Potentials (ERPs) in multi-channel EEG processing. 
 
 This repository serves two primary purposes:
-1. **Out-of-the-box usage:** A simple, object-oriented implementation (`CSC.py`) that users can easily apply to their own MNE-Python loaded epochs (`.fif` format).
-2. **Reproducibility:** Scripts and notebooks to replicate the processing pipelines and results presented in the paper.
+1. **Out of the box usage:** A simple, object oriented implementation (`CSC.py`) that users can easily apply to their own MNE-Python loaded epochs (`.fif` format).
+2. **Reproducibility:** Scripts and a notebook to replicate the processing pipelines and results presented in the paper.
 
 ---
 
@@ -45,7 +45,7 @@ csc_selected_epochs = processor.CSC_method_info["selected epochs"]  # Selected e
 ```
 ## ⚠️ Directory Setup Before Running
 
-The scripts currently reference absolute file paths on the original development machine (e.g., `C:\Users\mkanna02\Documents\...`). To ensure the scripts run successfully on your local machine, **you must update these path variables to point to your local dataset directory before executing them.**
+The scripts currently reference absolute file paths on the original development machine (e.g., `C:\Users\mkanna02\Documents\...`). To ensure the scripts run successfully on your local machine, you must update these path variables to point to your local dataset directory before executing them.
 
 Please check and update the path variables in the following files:
 
@@ -86,7 +86,7 @@ To save time and computational resources, the final analysis is conducted on the
 ## Repository Structure
 
 ```text
-├── CSC.py                                  # Core class for the Component Space Correlation method
+├── CSC.py                                  # class for the CSC method
 ├── Methods.py                              # Implementation of both CSC and SSC methods
 ├── first_3_exp_Processing.py               # Preprocessing script for participants 1-3
 ├── exps_processing.py                      # Preprocessing script for remaining participants
