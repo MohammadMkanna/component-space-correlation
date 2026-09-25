@@ -1,5 +1,5 @@
 """
-Methods.py — Component Space Correlation (CSC) & Sensor Space Correlation (SSC)
+Methods.py  Component Space Correlation (CSC) & Sensor Space Correlation (SSC)
 ============================================================================
 
 This script provides the `Process_Epochs` class, which implements two
@@ -44,9 +44,7 @@ from mne.preprocessing import ICA
 import matplotlib.pyplot as plt
 
 
-# ============================================================================
 # Process_Epochs
-# ============================================================================
 
 class Process_Epochs():
     """
@@ -71,8 +69,8 @@ class Process_Epochs():
         choose a component manually. Default True.
     number_of_ICs : int or float, optional
         Number of Independent Components to extract.
-        - If int  → exact number of ICs.
-        - If float in (0, 1] → number of ICs that explain that fraction of
+        - If int  -> exact number of ICs.
+        - If float in (0, 1] -> number of ICs that explain that fraction of
           variance (passed directly to MNE's ICA). Default 0.95.
     rand_state : int, optional
         Random seed for ICA reproducibility. Default 70.
@@ -162,9 +160,9 @@ class Process_Epochs():
         if apply_SSC_method:
             self.SSC_method_info = self.Sensor_Space_Correlation()
 
-    # =========================================================================
+
     # Component Space Correlation (CSC)
-    # =========================================================================
+
 
     def Component_Space_Correlation(self, max_lag_time = 0):
         """
@@ -180,17 +178,17 @@ class Process_Epochs():
         Returns
         -------
         dict with keys:
-            - max_lag_index_NCC           : int — max lag in samples
-            - NCC_Matrix                  : ndarray (epochs x ICs) — peak NCC per epoch/IC
-            - NCC_lag_Matrix              : ndarray (epochs x ICs) — lag at peak NCC
-            - ITC info                    : dict or None — ITPC results (None if manual)
-            - selected comp correlation values: ndarray (epochs,) — NCC scores for chosen IC
-            - selected epochs indices     : bool ndarray (epochs,) — mask for NCC ≥ 0
-            - sorted epochs indices       : int ndarray (epochs,) — descending NCC order
-            - selected epochs             : mne.Epochs — epochs with NCC ≥ 0 (IMPORTANT)
-            - sorted epochs               : mne.Epochs — all epochs, best-first
+            - max_lag_index_NCC           : int  max lag in samples
+            - NCC_Matrix                  : ndarray (epochs x ICs)  peak NCC per epoch/IC
+            - NCC_lag_Matrix              : ndarray (epochs x ICs)  lag at peak NCC
+            - ITC info                    : dict or None  ITPC results (None if manual)
+            - selected comp correlation values: ndarray (epochs,)  NCC scores for chosen IC
+            - selected epochs indices     : bool ndarray (epochs,)  mask for NCC ≥ 0
+            - sorted epochs indices       : int ndarray (epochs,)  descending NCC order
+            - selected epochs             : mne.Epochs  epochs with NCC ≥ 0 (IMPORTANT)
+            - sorted epochs               : mne.Epochs  all epochs, best-first
         """
-        # Slice source data to the ROI — shape: (epochs, ICs, roi_samples)
+        # Slice source data to the ROI  shape: (epochs, ICs, roi_samples)
         sources_data_roi = self.sources_data[:, :, self.roi]
 
         # Convert the max-lag time to a sample count
@@ -254,32 +252,32 @@ class Process_Epochs():
             "sorted epochs"                  : sorted_epochs,
         }
 
-    # =========================================================================
+
     # Sensor Space Correlation (SSC)
-    # =========================================================================
+
 
     def Sensor_Space_Correlation(self, max_lag_time = 0):
         """
-        Compute Normalized Cross-Correlation (NCC) between each epoch and the
-        channel-wise evoked average in sensor space (SSC).
+        Compute Normalized Cross Correlation (NCC) between each epoch and the
+        channel wise evoked average in sensor space (SSC).
 
         For each EEG channel, the NCC between every individual epoch and the
-        baseline-corrected evoked response is computed within the ROI. The
+        baseline corrected evoked response is computed within the ROI. The
         per-epoch score is then averaged across channels to rank epochs.
 
         Returns
         -------
         dict with keys:
-            - max_lag_index_NCC           : int — max lag in samples
-            - NCC_Matrix                  : ndarray (epochs x channels) — peak NCC
-            - NCC_lag_Matrix              : ndarray (epochs x channels) — lag at peak NCC
-            - NCC(t)                      : ndarray (epochs x channels x lags) — full NCC
-            - sorted NCC epochs           : mne.Epochs — all epochs, best-first
-            - sorted NCC indx             : int ndarray — descending NCC order (by mean)
-            - epochs selected with pos corr"": mne.Epochs — epochs with mean NCC > 0
-            - pos_corr_epochs_indx        : int ndarray — indices of epochs with NCC > 0
+            - max_lag_index_NCC           : int  max lag in samples
+            - NCC_Matrix                  : ndarray (epochs x channels)  peak NCC
+            - NCC_lag_Matrix              : ndarray (epochs x channels)  lag at peak NCC
+            - NCC(t)                      : ndarray (epochs x channels x lags)  full NCC
+            - sorted NCC epochs           : mne.Epochs  all epochs, best-first
+            - sorted NCC indx             : int ndarray  descending NCC order (by mean)
+            - epochs selected with pos corr"": mne.Epochs  epochs with mean NCC > 0
+            - pos_corr_epochs_indx        : int ndarray  indices of epochs with NCC > 0
         """
-        # Raw EEG data — shape: (epochs, channels, samples)
+        # Raw EEG data  shape: (epochs, channels, samples)
         epochs_data = self.epochs_to_study.get_data(copy=True)
         self.all_channel_names = self.epochs_to_study.ch_names
 
@@ -326,7 +324,7 @@ class Process_Epochs():
         # Rank epochs by their mean NCC across channels
         # Per-epoch score: average NCC across all channels
         Epochs_NCC_mean    = np.mean(NCC_matrix, axis=1)                # (epochs,)
-        sorted_NCC_indxs   = np.argsort(Epochs_NCC_mean)[::-1]          # best → worst
+        sorted_NCC_indxs   = np.argsort(Epochs_NCC_mean)[::-1]          # best -> worst
         sorted_NCC_epochs  = self.epochs_to_study.copy()[sorted_NCC_indxs]
 
         # Select only epochs whose mean NCC is positive (above-chance correlation)
@@ -344,13 +342,13 @@ class Process_Epochs():
             "pos_corr_epochs_indx"          : pos_corr_epochs_indx,
         }
 
-    # =========================================================================
+
     # Private helper function: Normalized Cross-Correlation
-    # =========================================================================
+
 
     def _normalized_cross_correlation(self, x, y, max_lag=None):
         """
-        Compute the normalized cross-correlation (NCC) between two 1-D signals.
+        Compute the normalized cross correlation (NCC) between two 1-D signals.
 
         Parameters
         ----------
@@ -399,8 +397,8 @@ class Process_Epochs():
         # Main NCC loop over lags
         for i, tau in enumerate(lags):
             # For lag τ we need pairs (x[t], y[t+τ]) for valid indices t.
-            # Valid t range: t ≥ 0 and t+τ ≥ 0  →  t ≥ max(0, -τ)
-            #                t < N and t+τ < N   →  t < min(N, N-τ)
+            # Valid t range: t ≥ 0 and t+τ ≥ 0  ->  t ≥ max(0, -τ)
+            #                t < N and t+τ < N   ->  t < min(N, N-τ)
             start_t_for_x = max(0, -tau)
             end_t_for_x   = min(N, N - tau)
 
@@ -414,7 +412,7 @@ class Process_Epochs():
             num_overlap_points = len(x_segment)
 
             if num_overlap_points == 0:
-                # No overlap at this lag → correlation is undefined; set to 0
+                # No overlap at this lag -> correlation is undefined; set to 0
                 rho_xy[i] = 0.0
                 continue
 
@@ -430,16 +428,16 @@ class Process_Epochs():
             denominator = x_std * y_std * len(x_segment)
 
             if denominator == 0:
-                # Constant segment → correlation is undefined; set to 0
+                # Constant segment -> correlation is undefined; set to 0
                 rho_xy[i] = 0.0
             else:
                 rho_xy[i] = numerator / denominator
 
         return lags, rho_xy
 
-    # =========================================================================
+
     # Inter-Trial Phase Coherence (ITPC) helper
-    # =========================================================================
+
 
     def study_itc(self, sources_to_study, roi):
         """
@@ -453,15 +451,15 @@ class Process_Epochs():
         ----------
         sources_to_study : mne.Epochs
             IC source epochs (output of "ICA.get_sources()").
-        roi : slice or array-like
+        roi : slice or array like
             Sample indices defining the region of interest.
 
         Returns
         -------
         dict with keys:
             - Components ITC            : list of ITC AverageTFR objects, one per IC
-            - Mean ITC in ROI for each component: list of float — mean ITPC in ROI
-            - Max Component ITC         : int — index of IC with highest mean ITPC
+            - Mean ITC in ROI for each component: list of float  mean ITPC in ROI
+            - Max Component ITC         : int  index of IC with highest mean ITPC
             - power                     : list of power AverageTFR objects, one per IC
         """
         number_of_sources = len(sources_to_study.info["ch_names"])
@@ -501,9 +499,9 @@ class Process_Epochs():
             "power"                             : comp_power,
         }
 
-    # =========================================================================
+
     # ICA fitting helper
-    # =========================================================================
+
 
     def apply_ICA_on_epochs(self, epochs_to_study, number_IC, rand_state):
         """
@@ -534,9 +532,9 @@ class Process_Epochs():
 
         return ica_on_epochs
     
-    # =========================================================================
+
     # Extracting ROI Slice helper
-    # =========================================================================
+
 
     def _extract_ROI(self, epochs_time_axis, tmin_roi, tmax_roi, full_time):
         if tmin_roi == np.nan:

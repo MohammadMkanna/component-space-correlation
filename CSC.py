@@ -3,19 +3,17 @@ CSC.py — Component Space Correlation (CSC)
 ============================================================================
 
 This script provides the `Process_Epochs` class, which implements the
-EEG epoch-selection method named Component Space Correlation (CSC) which
+EEG epochselection method named Component Space Correlation (CSC) which
 applies Independent Component Analysis (ICA) to decompose EEG epochs
 into Independent Components (ICs). Normalized Cross Correlation (NCC) is then 
-computed between each epoch and the trial-average within the region of interest (ROI), 
-in component space. An ERP-relevant IC is selected either automatically
-via Inter-Trial Phase Coherence (ITPC) or manually by the user.
+computed between each epoch and the trialaverage within the region of interest (ROI), 
+in component space. An ERP relevant IC is selected either automatically
+via Inter Trial Phase Coherence (ITPC) or manually by the user.
 
 The method returns epochs and other calculated metrics calcualted during 
 the epoch selection procedure for further downstream anaylsis.
 
-------------------------------------------------------------------------------
 Typical usage example:
-------------------------------------------------------------------------------
 
     # Apply CSC
     processor = Process_Epochs(
@@ -39,13 +37,12 @@ from mne.preprocessing import ICA
 import matplotlib.pyplot as plt
 
 
-# ============================================================================
+
 # Process_Epochs
-# ============================================================================
 
 class Process_Epochs():
     """
-    Processes EEG epochs using ICA-based Component Space Correlation (CSC)
+    Processes EEG epochs using ICA based Component Space Correlation (CSC)
 
     Parameters
     ----------
@@ -59,8 +56,8 @@ class Process_Epochs():
     max_lag_time : float, optional. Default 0.2 s.
         Maximum allowable lag (in seconds) when computing the NCC. Default 0.01 s.
     use_ITC : bool, optional
-        If True, the ERP-relevant IC is selected automatically using the
-        Inter-Trial Phase Coherence (ITPC) criterion.
+        If True, the ERP relevant IC is selected automatically using the
+        Inter Trial Phase Coherence (ITPC) criterion.
         If False, the IC sources are plotted and the user is prompted to
         choose a component manually. Default True.
     number_of_ICs : int or float, optional
@@ -71,7 +68,7 @@ class Process_Epochs():
     rand_state : int, optional
         Random seed for ICA reproducibility. Default 70.
     plot_ICA_sources_obtained : bool, optional
-        If True, plots the IC source time-series after fitting ICA.
+        If True, plots the IC source time series after fitting ICA.
         Default False.
     """
 
@@ -113,7 +110,7 @@ class Process_Epochs():
         )
 
         # ICA decomposition
-        # Fit ICA on the epochs and extract the IC source time-series.
+        # Fit ICA on the epochs and extract the IC source time series.
         self.ICA_applied = self.apply_ICA_on_epochs(
             self.epochs_to_study.copy(),
             number_IC=self.number_of_ICs,
@@ -127,10 +124,10 @@ class Process_Epochs():
         # Manual IC selection (only when ITC is not used) 
         if not use_ITC:
             print(
-                "The sources will be plotted. Right-click on each source time-series "
+                "The sources will be plotted. Right click on each source time series "
                 "to inspect its properties. After reviewing the components and closing "
                 "the figure, enter the selected component index below.\n"
-                "NOTE: Do NOT remove components by left-clicking on them."
+                "NOTE: Do NOT remove components by left clicking on them."
             )
             self.ICA_applied.plot_sources(self.epochs_to_study.copy(), block=True)
             plt.draw()
@@ -151,7 +148,7 @@ class Process_Epochs():
 
     # =========================================================================
     # Component Space Correlation (CSC)
-    # =========================================================================
+
 
     def Component_Space_Correlation(self, max_lag_time = 0):
         """
@@ -242,20 +239,18 @@ class Process_Epochs():
         }
 
 
-    # =========================================================================
-    # Private helper function: Normalized Cross-Correlation
-    # =========================================================================
 
+    # Private helper function: Normalized Cross-Correlation
     def _normalized_cross_correlation(self, x, y, max_lag=None):
         """
-        Compute the normalized cross-correlation (NCC) between two 1-D signals.
+        Compute the normalized cross correlation (NCC) between two 1D signals.
 
         Parameters
         ----------
         x : np.ndarray
-            First 1-D input signal.
+            First 1D input signal.
         y : np.ndarray
-            Second 1-D input signal. Must have the same length as "x".
+            Second 1D input signal. Must have the same length as "x".
         max_lag : int or None, optional
             Maximum absolute lag (in samples) to evaluate.
             If None, the full range [-(N-1), N-1] is used.
@@ -310,7 +305,7 @@ class Process_Epochs():
             num_overlap_points = len(x_segment)
 
             if num_overlap_points == 0:
-                # No overlap at this lag → correlation is undefined; set to 0
+                # No overlap at this lag -> correlation is undefined, set to 0
                 rho_xy[i] = 0.0
                 continue
 
@@ -325,30 +320,28 @@ class Process_Epochs():
             denominator = x_std * y_std * len(x_segment)
 
             if denominator == 0:
-                # Constant segment → correlation is undefined; set to 0
+                # Constant segment -> correlation is undefined; set to 0
                 rho_xy[i] = 0.0
             else:
                 rho_xy[i] = numerator / denominator
 
         return lags, rho_xy
 
-    # =========================================================================
-    # Inter-Trial Phase Coherence (ITPC) helper
-    # =========================================================================
+    # Inter Trial Phase Coherence (ITPC) helper
 
     def study_itc(self, sources_to_study, roi):
         """
-        Compute Inter-Trial Phase Coherence (ITPC / ITC) for each IC source
+        Compute Inter Trial Phase Coherence (ITPC) for each IC source
         using a Morlet wavelet TFR, then return the mean ITPC within the ROI.
 
-        The frequency range 2–20 Hz is sampled at 8 logarithmically-spaced
+        The frequency range 2–20 Hz is sampled at 8 logarithmically spaced
         points. Cycle count scales with frequency (freqs x 0.2).
 
         Parameters
         ----------
         sources_to_study : mne.Epochs
             IC source epochs (output of ``ICA.get_sources()``).
-        roi : slice or array-like
+        roi : slice or array like
             Sample indices defining the region of interest.
 
         Returns
@@ -361,7 +354,7 @@ class Process_Epochs():
         """
         number_of_sources = len(sources_to_study.info["ch_names"])
 
-        # Frequency axis: 8 points log-spaced between 2 and 20 Hz
+        # Frequency axis: 8 points log spaced between 2 and 20 Hz
         freqs    = np.logspace(*np.log10([2, 20]), num=8)
         n_cycles = freqs * 0.2  # Shorter cycles at low freqs, longer at high freqs
 
@@ -396,10 +389,8 @@ class Process_Epochs():
             "power"                             : comp_power,
         }
 
-    # =========================================================================
-    # ICA fitting helper
-    # =========================================================================
 
+    # ICA fitting helper
     def apply_ICA_on_epochs(self, epochs_to_study, number_IC, rand_state):
         """
         Fit an MNE ICA object on the provided epochs.
@@ -409,7 +400,7 @@ class Process_Epochs():
         epochs_to_study : mne.Epochs
             Epochs on which ICA will be fitted.
         number_IC : int or float
-            Number of ICs (int) or explained-variance fraction (float 0–1).
+            Number of ICs (int) or explained variance fraction (float 0–1).
         rand_state : int
             Random seed for reproducibility.
 
@@ -428,11 +419,9 @@ class Process_Epochs():
         ica_on_epochs.fit(epochs_copy)
 
         return ica_on_epochs
-    
-    # =========================================================================
-    # Extracting ROI Slice helper
-    # =========================================================================
 
+    
+    # Extracting ROI Slice helper
     def _extract_ROI(self, epochs_time_axis, tmin_roi, tmax_roi, full_time):
         if tmin_roi == np.nan:
             tmin_roi = 0.1
