@@ -14,7 +14,7 @@ This repository serves two primary purposes:
 
 ## Data Availability
 To replicate the results of the study, you will need the original dataset.  
-The dataset can be found here: `...`
+The dataset is available at https://doi.org/10.5281/zenodo.25156868 under GNU General Public License.
 
 *Note: Please download the dataset and place it in the appropriate directory (e.g., `./Recorded EEG data and Processed Data/`) before running the replication scripts.*
 
